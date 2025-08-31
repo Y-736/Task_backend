@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: socialpulse-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        fromDatabase:
+          name: socialpulse-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 30d
+
+databases:
+  - name: socialpulse-db
+    databaseName: socialpulse
+    user: socialpulse_user
+    plan: free
